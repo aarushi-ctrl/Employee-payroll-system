@@ -1,0 +1,165 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee
+{
+private:
+    int id;
+    string name;
+    float basicSalary;
+    float bonus;
+    float deduction;
+
+public:
+
+    void addEmployee()
+    {
+        cout << "Enter Employee ID: ";
+        cin >> id;
+
+        cout << "Enter Employee Name: ";
+        cin >> name;
+
+        cout << "Enter Basic Salary: ";
+        cin >> basicSalary;
+
+        cout << "Enter Bonus: ";
+        cin >> bonus;
+
+        cout << "Enter Deduction: ";
+        cin >> deduction;
+    }
+
+    int getID()
+    {
+        return id;
+    }
+
+    float calculateSalary()
+    {
+        return basicSalary + bonus - deduction;
+    }
+
+    void updateSalary()
+    {
+        cout << "Enter new basic salary: ";
+        cin >> basicSalary;
+
+        cout << "Salary updated successfully\n";
+    }
+
+    void display()
+    {
+        cout << "\nEmployee ID: " << id << endl;
+        cout << "Employee Name: " << name << endl;
+        cout << "Basic Salary: " << basicSalary << endl;
+        cout << "Bonus: " << bonus << endl;
+        cout << "Deduction: " << deduction << endl;
+        cout << "Net Salary: " << calculateSalary() << endl;
+    }
+
+    void deleteEmployee()
+    {
+        id = 0;
+        name = "";
+        basicSalary = 0;
+        bonus = 0;
+        deduction = 0;
+
+        cout << "Employee record deleted\n";
+    }
+};
+
+int main()
+{
+    Employee emp[100];
+    int total = 0;
+    int choice;
+
+    while(true)
+    {
+        cout << "\n===== EMPLOYEE PAYROLL SYSTEM =====\n";
+        cout << "1. Add Employee\n";
+        cout << "2. Display Employees\n";
+        cout << "3. Search Employee\n";
+        cout << "4. Update Salary\n";
+        cout << "5. Delete Employee\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if(choice == 1)
+        {
+            emp[total].addEmployee();
+            total++;
+        }
+
+        else if(choice == 2)
+        {
+            for(int i=0;i<total;i++)
+            {
+                emp[i].display();
+            }
+        }
+
+        else if(choice == 3)
+        {
+            int id;
+            cout << "Enter Employee ID: ";
+            cin >> id;
+
+            for(int i=0;i<total;i++)
+            {
+                if(emp[i].getID() == id)
+                {
+                    emp[i].display();
+                }
+            }
+        }
+
+        else if(choice == 4)
+        {
+            int id;
+            cout << "Enter Employee ID: ";
+            cin >> id;
+
+            for(int i=0;i<total;i++)
+            {
+                if(emp[i].getID() == id)
+                {
+                    emp[i].updateSalary();
+                }
+            }
+        }
+
+        else if(choice == 5)
+        {
+            int id;
+            cout << "Enter Employee ID: ";
+            cin >> id;
+
+            for(int i=0;i<total;i++)
+            {
+                if(emp[i].getID() == id)
+                {
+                    emp[i].deleteEmployee();
+                }
+            }
+        }
+
+        else if(choice == 6)
+        {
+            cout << "Thank you\n";
+            break;
+        }
+
+        else
+        {
+            cout << "Invalid choice\n";
+        }
+    }
+
+    return 0;
+}
